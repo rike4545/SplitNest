@@ -15,3 +15,11 @@ Package.resolved
 *.xcconfig.local
 .env
 .env.*
+
+# Secrets and signing material: never commit
+*.p12
+*.p8
+*.mobileprovision
+*.jks
+*.keystore
+*.pem
