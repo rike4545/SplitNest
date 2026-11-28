@@ -173,10 +173,10 @@ struct ListsView: View {
                 .navigationTitle("New List")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") { cancelNewList() }
+                        Button("Cancel", systemImage: "xmark") { cancelNewList() }
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Create") { createList() }
+                        Button("Create", systemImage: "plus") { createList() }
                             .disabled(newListTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
                 }
@@ -192,10 +192,10 @@ struct ListsView: View {
                 .navigationTitle("Rename List")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") { isShowingRenameSheet = false }
+                        Button("Cancel", systemImage: "xmark") { isShowingRenameSheet = false }
                     }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Save") { renameCurrentList() }
+                        Button("Save", systemImage: "checkmark") { renameCurrentList() }
                             .disabled(renameTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     }
                 }
