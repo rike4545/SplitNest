@@ -15,7 +15,7 @@ struct SplitNestApp: App {
         let configuration = MobileAds.shared.requestConfiguration
         configuration.setPublisherFirstPartyIDEnabled(false)
         configuration.publisherPrivacyPersonalizationState = .disabled
-        MobileAds.shared.start()
+        // Mobile Ads starts in AdConsentGate, after Google's consent form.
 #endif
     }
 
@@ -24,6 +24,15 @@ struct SplitNestApp: App {
             RootTabView()
                 .environmentObject(householdStore)
                 .environmentObject(assistantStore)
+#if os(iOS)
+                .removeAdsSupportPrompts()
+                .task {
+                    await RemoveAdsStore.shared.load()
+                    await AdConsentGate.shared.gatherConsentAndStartAds(
+                        skipAds: RemoveAdsStore.shared.isAdFree
+                    )
+                }
+#endif
         }
     }
 }
