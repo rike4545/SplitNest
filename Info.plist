@@ -33,6 +33,10 @@
     <string>ca-app-pub-9917450718827221~1768716819</string>
     <key>SKAdNetworkItems</key>
     <array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>4dzt52r2t5.skadnetwork</string>
+		</dict>
         <dict>
             <key>SKAdNetworkIdentifier</key>
             <string>cstr6suwn9.skadnetwork</string>
