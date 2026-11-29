@@ -4,7 +4,19 @@ import SwiftUI
 import GoogleMobileAds
 
 struct BannerAdContainerView: View {
+    private var consent = AdConsentGate.shared
+    private var removeAds = RemoveAdsStore.shared
+
     var body: some View {
+        // No ad request before consent allows it, and none after Remove Ads.
+        if consent.canRequestAds && !removeAds.isAdFree {
+            bannerCard
+        } else if !removeAds.isAdFree {
+            supportRow
+        }
+    }
+
+    private var bannerCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Sponsored")
                 .font(.caption)
@@ -18,9 +30,27 @@ struct BannerAdContainerView: View {
                     .frame(width: width, height: adSize.size.height)
             }
             .frame(height: 60)
+
+            supportRow
         }
         .padding(14)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+    }
+
+    /// Remove Ads, Restore Purchase and (where Google requires it) Ad Privacy Choices.
+    private var supportRow: some View {
+        HStack(spacing: 16) {
+            Button(removeAds.displayPrice.map { "Remove Ads – \($0)" } ?? "Remove Ads") {
+                Task { await removeAds.purchase() }
+            }
+            .disabled(removeAds.product == nil || removeAds.isPurchasing)
+            Button("Restore") {
+                Task { await removeAds.restore() }
+            }
+            .disabled(removeAds.isPurchasing)
+            AdPrivacyChoicesButton()
+        }
+        .font(.caption)
     }
 }
 

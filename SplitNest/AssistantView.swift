@@ -51,7 +51,7 @@ struct AssistantView: View {
         .navigationTitle("Assistant")
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Clear") {
+                Button("Clear", systemImage: "xmark.circle") {
                     showingClearConfirmation = true
                 }
             }

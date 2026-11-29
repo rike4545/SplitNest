@@ -256,12 +256,12 @@ struct ChoresView: View {
             .navigationTitle(isEditing ? "Edit Chore" : "Add Chore")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
+                    Button("Cancel", systemImage: "xmark") {
                         cancelChoreSheet()
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button("Save", systemImage: "checkmark") {
                         saveChore()
                     }
                     .disabled(newChoreTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)

@@ -31,12 +31,12 @@ struct HouseNameEditorView: View {
 #endif
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") {
+                Button("Cancel", systemImage: "xmark") {
                     dismiss()
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button("Save") {
+                Button("Save", systemImage: "checkmark") {
                     // This matches the method in the regenerated HouseholdStore
                     household.renameHousehold(to: draftName)
                     dismiss()

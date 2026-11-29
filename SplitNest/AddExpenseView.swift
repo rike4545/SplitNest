@@ -93,13 +93,13 @@ struct AddExpenseView: View {
 #endif
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") {
+                Button("Cancel", systemImage: "xmark") {
                     dismiss()
                 }
             }
 
             ToolbarItem(placement: .confirmationAction) {
-                Button("Save") {
+                Button("Save", systemImage: "checkmark") {
                     save()
                 }
                 .foregroundColor(SplitNestTheme.primary)
