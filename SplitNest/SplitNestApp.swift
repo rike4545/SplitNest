@@ -11,6 +11,7 @@ struct SplitNestApp: App {
     @StateObject private var assistantStore = AiAssistantStore(service: MockAiAssistantService())
 
     init() {
+        FirebaseBootstrap.configureIfAvailable()
 #if os(iOS)
         let configuration = MobileAds.shared.requestConfiguration
         configuration.setPublisherFirstPartyIDEnabled(false)
