@@ -110,7 +110,11 @@ struct PrimaryButtonStyle: ButtonStyle {
             .padding(.horizontal, 18)
             .frame(maxWidth: .infinity)
             .background(
-                SplitNestTheme.heroGradient
+                // Filled through a shape so `.opacity` is the View modifier: on the
+                // gradient itself it also matches ShapeStyle.opacity, which the
+                // current SDK reports as ambiguous and refuses to build.
+                Rectangle()
+                    .fill(SplitNestTheme.heroGradient)
                     .opacity(configuration.isPressed ? 0.8 : 1.0)
             )
             .foregroundColor(.white)
