@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		A1B2C3D42F00000100A91872 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D32F00000100A91872 /* GoogleMobileAds */; };
+		4403FFF81310F8D330EF5249 /* LiftoffMonetizeAdapterTarget in Frameworks */ = {isa = PBXBuildFile; productRef = AFE9F677E8259D3F446F2D7D /* LiftoffMonetizeAdapterTarget */; };
 		6A1F9F5378F90AE222CDD140 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 5DA9D842C7F12BC45EB6AD3A /* FirebaseAnalytics */; };
 		C5879862816A890ED1D3FE39 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = EAE5155AA3E4B9D95EF9208A /* FirebaseCore */; };
 		D0A5435979449D4FD6DEFDD9 /* InMobiAdapterTarget in Frameworks */ = {isa = PBXBuildFile; productRef = 590000462D99CFA7FF334332 /* InMobiAdapterTarget */; };
@@ -61,6 +62,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D42F00000100A91872 /* GoogleMobileAds in Frameworks */,
+				4403FFF81310F8D330EF5249 /* LiftoffMonetizeAdapterTarget in Frameworks */,
 				6A1F9F5378F90AE222CDD140 /* FirebaseAnalytics in Frameworks */,
 				C5879862816A890ED1D3FE39 /* FirebaseCore in Frameworks */,
 				D0A5435979449D4FD6DEFDD9 /* InMobiAdapterTarget in Frameworks */,
@@ -126,6 +128,7 @@
 			name = SplitNest;
 			packageProductDependencies = (
 				A1B2C3D32F00000100A91872 /* GoogleMobileAds */,
+				AFE9F677E8259D3F446F2D7D /* LiftoffMonetizeAdapterTarget */,
 				5DA9D842C7F12BC45EB6AD3A /* FirebaseAnalytics */,
 				EAE5155AA3E4B9D95EF9208A /* FirebaseCore */,
 				590000462D99CFA7FF334332 /* InMobiAdapterTarget */,
@@ -215,6 +218,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				A1B2C3D22F00000100A91872 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				40EC45B581C80EE9C0E12D81 /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-liftoffmonetize" */,
 				E0E2F14925DD2C3D2EDC0623 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				024EACD6D30C851436D9087F /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-inmobi" */,
 				37146F62EB15763FADA4F1EE /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-unity" */,
@@ -675,6 +679,14 @@
 				minimumVersion = 13.2.0;
 			};
 		};
+		40EC45B581C80EE9C0E12D81 /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-liftoffmonetize" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-liftoffmonetize.git";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -702,6 +714,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = E0E2F14925DD2C3D2EDC0623 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAnalytics;
+		};
+		AFE9F677E8259D3F446F2D7D /* LiftoffMonetizeAdapterTarget */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 40EC45B581C80EE9C0E12D81 /* XCRemoteSwiftPackageReference "googleads-mobile-ios-mediation-liftoffmonetize" */;
+			productName = LiftoffMonetizeAdapterTarget;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
