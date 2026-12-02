@@ -184,7 +184,7 @@ struct ExpensesView: View {
                         .font(SplitNestTheme.captionFont())
                         .foregroundColor(SplitNestTheme.textSecondary)
                     Text(expense.title)
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .font(.system(.callout, design: .rounded, weight: .semibold))
                     if let due = expense.dueDate {
                         Text("Due \(due, style: .date)")
                             .font(SplitNestTheme.captionFont())
@@ -198,7 +198,7 @@ struct ExpensesView: View {
                     expense.amount,
                     format: .currency(code: Locale.current.currency?.identifier ?? "USD")
                 )
-                .font(.system(size: 16, weight: .bold, design: .rounded))
+                .font(.system(.callout, design: .rounded, weight: .bold))
                 .foregroundColor(SplitNestTheme.primary)
             }
         }
@@ -213,13 +213,13 @@ struct ExpensesView: View {
                     .frame(width: 36, height: 36)
                     .overlay(
                         Text(String(expense.category.label.prefix(1)))
-                            .font(.system(size: 14, weight: .bold, design: .rounded))
+                            .font(.system(.subheadline, design: .rounded, weight: .bold))
                             .foregroundColor(SplitNestTheme.primary)
                     )
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(expense.title)
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .font(.system(.callout, design: .rounded, weight: .semibold))
 
                     if let payer = household.member(for: expense.paidBy) {
                         Text("Paid by \(payer.name)")
@@ -244,7 +244,7 @@ struct ExpensesView: View {
                         expense.amount,
                         format: .currency(code: Locale.current.currency?.identifier ?? "USD")
                     )
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .font(.system(.callout, design: .rounded, weight: .bold))
                     .foregroundColor(SplitNestTheme.primary)
 
                     Menu {

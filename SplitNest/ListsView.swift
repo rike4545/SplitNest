@@ -83,7 +83,7 @@ struct ListsView: View {
                                             .foregroundColor(item.isCompleted ? .green : SplitNestTheme.primary)
 
                                         Text(item.text)
-                                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                            .font(.system(.callout, design: .rounded, weight: .semibold))
                                             .strikethrough(item.isCompleted, color: .secondary)
                                             .foregroundColor(item.isCompleted ? .secondary : SplitNestTheme.textPrimary)
 

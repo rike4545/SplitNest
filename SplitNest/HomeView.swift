@@ -68,17 +68,17 @@ struct HomeView: View {
                     Image(systemName: "house.lodge.fill")
                         .font(.system(size: 20, weight: .semibold, design: .rounded))
                     Text("SplitNest")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .font(.system(.subheadline, design: .rounded, weight: .semibold))
                         .opacity(0.9)
                 }
                 .foregroundColor(.white.opacity(0.95))
 
                 Text(household.householdName)
-                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    .font(.system(.title, design: .rounded, weight: .bold))
                     .foregroundColor(.white)
 
                 Text("Shared expenses, chores, and lists with zero awkwardness.")
-                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .font(.system(.subheadline, design: .rounded, weight: .medium))
                     .foregroundColor(.white.opacity(0.85))
 
                 HStack(spacing: 8) {
@@ -148,11 +148,11 @@ struct HomeView: View {
                 }
 
                 Text(value)
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .font(.system(.title2, design: .rounded, weight: .bold))
                     .foregroundColor(SplitNestTheme.textPrimary)
 
                 Text(subtitle)
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
+                    .font(.system(.caption2, design: .rounded, weight: .medium))
                     .foregroundColor(SplitNestTheme.textSecondary)
             }
         }
@@ -200,7 +200,7 @@ struct HomeView: View {
 
                             VStack(alignment: .leading, spacing: 5) {
                                 Text("\(suggestion.from) pays \(suggestion.to)")
-                                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                    .font(.system(.callout, design: .rounded, weight: .semibold))
                                     .foregroundColor(SplitNestTheme.textPrimary)
 
                                 Text("Balances after shared expenses")
@@ -214,7 +214,7 @@ struct HomeView: View {
                                 suggestion.amount,
                                 format: .currency(code: Locale.current.currency?.identifier ?? "USD")
                             )
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .font(.system(.callout, design: .rounded, weight: .bold))
                             .foregroundColor(SplitNestTheme.primary)
                         }
                     }
@@ -321,7 +321,7 @@ struct HomeView: View {
 
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(expense.title)
-                                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                    .font(.system(.callout, design: .rounded, weight: .semibold))
                                     .foregroundColor(SplitNestTheme.textPrimary)
 
                                 HStack(spacing: 6) {
@@ -340,7 +340,7 @@ struct HomeView: View {
                                 expense.amount,
                                 format: .currency(code: Locale.current.currency?.identifier ?? "USD")
                             )
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .font(.system(.callout, design: .rounded, weight: .bold))
                             .foregroundColor(SplitNestTheme.primary)
                         }
                     }
@@ -402,7 +402,7 @@ struct HomeView: View {
 
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(chore.title)
-                                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                                    .font(.system(.callout, design: .rounded, weight: .semibold))
                                     .foregroundColor(SplitNestTheme.textPrimary)
 
                                 HStack(spacing: 6) {
@@ -423,7 +423,7 @@ struct HomeView: View {
 
                             if let due = chore.dueDate {
                                 Text(daysUntil(due))
-                                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                    .font(.system(.caption, design: .rounded, weight: .semibold))
                                     .foregroundColor(SplitNestTheme.primary)
                             }
                         }
