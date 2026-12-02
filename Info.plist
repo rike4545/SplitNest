@@ -241,5 +241,7 @@
         <string>UIInterfaceOrientationPortrait</string>
         <string>UIInterfaceOrientationPortraitUpsideDown</string>
     </array>
+    <key>NSUserTrackingUsageDescription</key>
+    <string>SplitNest uses this to show ads that are more relevant to you. You can change this at any time in iOS Settings.</string>
 </dict>
 </plist>
