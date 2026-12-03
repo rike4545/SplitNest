@@ -84,7 +84,7 @@ struct AssistantView: View {
 
     private func bubble(text: String, isUser: Bool) -> some View {
         Text(text)
-            .font(.system(size: 15, weight: .medium, design: .rounded))
+            .font(.system(.subheadline, design: .rounded, weight: .medium))
             .padding(12)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)

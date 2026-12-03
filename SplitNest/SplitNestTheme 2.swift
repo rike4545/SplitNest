@@ -196,7 +196,7 @@ struct SplitNestStatPill: View {
                 .foregroundColor(SplitNestTheme.textSecondary)
             Spacer()
             Text(value)
-                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .font(.system(.subheadline, design: .rounded, weight: .semibold))
                 .foregroundColor(accent)
         }
         .padding(.vertical, 8)

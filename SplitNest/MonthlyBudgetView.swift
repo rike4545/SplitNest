@@ -72,7 +72,7 @@ struct MonthlyBudgetView: View {
                 summary.total,
                 format: .currency(code: Locale.current.currency?.identifier ?? "USD")
             )
-            .font(.system(size: 18, weight: .bold, design: .rounded))
+            .font(.system(.body, design: .rounded, weight: .bold))
             .foregroundColor(SplitNestTheme.primary)
         }
     }

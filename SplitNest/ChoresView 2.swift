@@ -140,7 +140,7 @@ struct ChoresView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text(chore.title)
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .font(.system(.callout, design: .rounded, weight: .semibold))
                         .strikethrough(chore.isCompleted, color: .secondary)
 
                     HStack(spacing: 6) {
@@ -187,7 +187,7 @@ struct ChoresView: View {
                         .font(SplitNestTheme.captionFont())
                         .foregroundColor(SplitNestTheme.textSecondary)
                     Text(chore.title)
-                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .font(.system(.callout, design: .rounded, weight: .semibold))
                     if let due = chore.dueDate {
                         Text("Due \(due, style: .date)")
                             .font(SplitNestTheme.captionFont())
@@ -199,7 +199,7 @@ struct ChoresView: View {
 
                 if let due = chore.dueDate {
                     Text(daysUntil(due))
-                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .font(.system(.caption, design: .rounded, weight: .semibold))
                         .foregroundColor(SplitNestTheme.primary)
                 }
             }
