@@ -24,12 +24,13 @@ struct BannerAdContainerView: View {
 
             GeometryReader { proxy in
                 let width = max(1, proxy.size.width)
-                let adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
+                let adSize = AdSizeBanner
 
                 BannerAdView(adUnitID: AdMobConfig.bannerAdUnitID, width: width)
-                    .frame(width: width, height: adSize.size.height)
+                    .frame(width: adSize.size.width, height: adSize.size.height)
+                    .frame(maxWidth: .infinity)
             }
-            .frame(height: 60)
+            .frame(height: AdSizeBanner.size.height)
 
             supportRow
         }
@@ -78,7 +79,7 @@ private struct BannerAdView: UIViewRepresentable {
     }
 
     private func loadAd(into banner: BannerView, width: CGFloat) {
-        let adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
+        let adSize = AdSizeBanner
         banner.adSize = adSize
         banner.load(Request())
     }
