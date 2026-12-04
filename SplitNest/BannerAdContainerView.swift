@@ -6,6 +6,7 @@ import GoogleMobileAds
 struct BannerAdContainerView: View {
     private var consent = AdConsentGate.shared
     private var removeAds = RemoveAdsStore.shared
+    @State private var bannerWidth: CGFloat = 0
 
     var body: some View {
         // No ad request before consent allows it, and none after Remove Ads.
@@ -22,14 +23,18 @@ struct BannerAdContainerView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
 
-            GeometryReader { proxy in
-                let width = max(1, proxy.size.width)
-                let adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
-
-                BannerAdView(adUnitID: AdMobConfig.bannerAdUnitID, width: width)
-                    .frame(width: width, height: adSize.size.height)
-            }
-            .frame(height: 60)
+            // The slot is as tall as the large adaptive banner Google sizes
+            // for this width, so the ad is never cut off.
+            Color.clear
+                .frame(height: bannerWidth > 0 ? largeAnchoredAdaptiveBanner(width: bannerWidth).size.height : 0)
+                .frame(maxWidth: .infinity)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { bannerWidth = $0 }
+                .overlay {
+                    if bannerWidth > 0 {
+                        BannerAdView(adUnitID: AdMobConfig.bannerAdUnitID, width: bannerWidth)
+                            .frame(width: bannerWidth, height: largeAnchoredAdaptiveBanner(width: bannerWidth).size.height)
+                    }
+                }
 
             supportRow
         }
@@ -78,7 +83,7 @@ private struct BannerAdView: UIViewRepresentable {
     }
 
     private func loadAd(into banner: BannerView, width: CGFloat) {
-        let adSize = currentOrientationAnchoredAdaptiveBanner(width: width)
+        let adSize = largeAnchoredAdaptiveBanner(width: width)
         banner.adSize = adSize
         banner.load(Request())
     }
